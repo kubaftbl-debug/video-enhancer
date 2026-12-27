@@ -117,9 +117,10 @@ document.getElementById("render").addEventListener("click",async()=>{
   result.innerHTML=`<video controls src="${url}"></video>
   <a class="download" href="${url}" download="enhanced-video.mp4">Download MP4</a>`;
   status.textContent="Done! Your video is ready.";
- }catch(error){
+}catch(error){
   console.error(error);
-  status.textContent="Processing failed. Try a smaller video or another browser.";
+  status.textContent="ERROR: " + (error?.message || String(error));
+ }
  }finally{
   button.disabled=false;
  }
